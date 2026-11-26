@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../models/community_post.dart';
 import '../../services/community_service.dart';
 import '../../theme/app_theme.dart';
+import '../aquarium/aquarium_image_view.dart';
 import 'author_avatar.dart';
 import 'like_button.dart';
 import 'comment_sheet.dart';
@@ -162,81 +163,100 @@ class PostCard extends StatelessWidget {
   Widget _buildAquariumPreview() {
     final snap = post.aquariumSnapshot;
     final visible = post.visibleFields;
+    final imageUrl = post.imageUrl;
 
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AquaColors.bg,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AquaColors.border),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Type badge + name
-          Row(
-            children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: AquaColors.accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(Icons.water, color: AquaColors.accent, size: 16),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          // ── Aquarium image (shown only when imageUrl is set) ──
+          if (imageUrl != null && imageUrl.trim().isNotEmpty)
+            AquariumImageView(
+              imageUrl: imageUrl,
+              width: double.infinity,
+              height: 180,
+              fit: BoxFit.cover,
+            ),
+
+          // ── Detail section ──
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Type badge + name
+                Row(
                   children: [
-                    if (visible.contains('name'))
-                      Text(
-                        snap.name,
-                        style: TextStyle(
-                          color: AquaColors.textPrimary,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: AquaColors.accent.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                    if (visible.contains('type'))
-                      Container(
-                        margin: const EdgeInsets.only(top: 2),
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: AquaColors.accent.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AquaColors.accent.withValues(alpha: 0.2)),
-                        ),
-                        child: Text(
-                          snap.type.toUpperCase(),
-                          style: TextStyle(
-                            color: AquaColors.accent,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
+                      child: Icon(Icons.water, color: AquaColors.accent, size: 16),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (visible.contains('name'))
+                            Text(
+                              snap.name,
+                              style: TextStyle(
+                                color: AquaColors.textPrimary,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          if (visible.contains('type'))
+                            Container(
+                              margin: const EdgeInsets.only(top: 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: AquaColors.accent.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: AquaColors.accent.withValues(alpha: 0.2)),
+                              ),
+                              child: Text(
+                                snap.type.toUpperCase(),
+                                style: TextStyle(
+                                  color: AquaColors.accent,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
+                    ),
                   ],
                 ),
-              ),
-            ],
+                // Detail rows
+                if (visible.contains('volumeLitres')) ...[
+                  const SizedBox(height: 10),
+                  Divider(color: AquaColors.border, height: 1),
+                  const SizedBox(height: 10),
+                  _detailRow('Volume', '${snap.volumeLitres.toStringAsFixed(1)} L'),
+                ],
+                if (visible.contains('description') && snap.description.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _detailRow('Note', snap.description, multiLine: true),
+                ],
+              ],
+            ),
           ),
-          // Detail rows
-          if (visible.contains('volumeLitres')) ...[
-            const SizedBox(height: 10),
-            Divider(color: AquaColors.border, height: 1),
-            const SizedBox(height: 10),
-            _detailRow('Volume', '${snap.volumeLitres.toStringAsFixed(1)} L'),
-          ],
-          if (visible.contains('description') && snap.description.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            _detailRow('Note', snap.description, multiLine: true),
-          ],
         ],
       ),
     );

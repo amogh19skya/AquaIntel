@@ -25,14 +25,14 @@ class CompatibilityHeader extends StatelessWidget {
           Row(
             children: [
               // ─── Title text ──────────────────────────────────────────────
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Check Fish\nCompatibility',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AquaColors.textPrimary,
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                         letterSpacing: -0.5,

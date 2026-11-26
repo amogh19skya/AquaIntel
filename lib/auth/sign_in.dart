@@ -106,12 +106,12 @@ class _SignInScreenState extends State<SignInScreen>
       SnackBar(
         content: Row(
           children: [
-            Icon(Icons.error_outline, color: Colors.white, size: 18),
+            const Icon(Icons.error_outline, color: Colors.white, size: 18),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 message,
-                style: TextStyle(fontSize: 13),
+                style: const TextStyle(fontSize: 13, color: Colors.white),
               ),
             ),
           ],
@@ -172,18 +172,12 @@ class _SignInScreenState extends State<SignInScreen>
                           // LOGO
                           // =========================
                           Container(
-                            width: 50,
-                            height: 50,
+                            width: 56,
+                            height: 56,
                             decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  primaryBlue.withValues(alpha: 0.3),
-                                  AquaColors.cardElevated,
-                                ],
-                              ),
+                              color: Colors.white,
                               shape: BoxShape.circle,
+                              border: Border.all(color: AquaColors.border),
                               boxShadow: [
                                 BoxShadow(
                                   color: primaryBlue.withValues(alpha: 0.2),
@@ -192,10 +186,16 @@ class _SignInScreenState extends State<SignInScreen>
                                 ),
                               ],
                             ),
-                            child: Icon(
-                              Icons.water,
-                              color: Colors.white,
-                              size: 26,
+                            clipBehavior: Clip.antiAlias,
+                            padding: const EdgeInsets.all(6),
+                            child: Image.asset(
+                              'assets/images/logo.png',
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) => Icon(
+                                Icons.water,
+                                color: primaryBlue,
+                                size: 26,
+                              ),
                             ),
                           ),
 
@@ -207,7 +207,7 @@ class _SignInScreenState extends State<SignInScreen>
                           Text(
                             'AquaIntel',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AquaColors.textPrimary,
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0.3,
@@ -257,7 +257,7 @@ class _SignInScreenState extends State<SignInScreen>
                                 Text(
                                   'Welcome back',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: AquaColors.textPrimary,
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -294,7 +294,7 @@ class _SignInScreenState extends State<SignInScreen>
                                   keyboardType: TextInputType.emailAddress,
                                   textInputAction: TextInputAction.next,
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: AquaColors.textPrimary,
                                     fontSize: 13,
                                   ),
                                   decoration: InputDecoration(
@@ -388,7 +388,7 @@ class _SignInScreenState extends State<SignInScreen>
                                   textInputAction: TextInputAction.done,
                                   onFieldSubmitted: (_) => _signIn(),
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: AquaColors.textPrimary,
                                     fontSize: 13,
                                   ),
                                   decoration: InputDecoration(

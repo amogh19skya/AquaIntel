@@ -131,15 +131,23 @@ class _ReminderFormScreenState extends State<ReminderFormScreen>
   }
 
   Widget _pickerTheme(Widget? child) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Theme(
       data: Theme.of(context).copyWith(
-        colorScheme: ColorScheme.dark(
-          primary: primaryBlue,
-          onPrimary: Colors.white,
-          surface: cardColor,
-          onSurface: Colors.white,
-        ),
-        dialogTheme: DialogThemeData(backgroundColor: backgroundColor),
+        colorScheme: isDark
+            ? ColorScheme.dark(
+                primary: primaryBlue,
+                onPrimary: Colors.white,
+                surface: cardColor,
+                onSurface: AquaColors.textPrimary,
+              )
+            : ColorScheme.light(
+                primary: primaryBlue,
+                onPrimary: Colors.white,
+                surface: cardColor,
+                onSurface: AquaColors.textPrimary,
+              ),
+        dialogTheme: DialogThemeData(backgroundColor: cardColor),
       ),
       child: child!,
     );
@@ -417,7 +425,7 @@ class _ReminderFormScreenState extends State<ReminderFormScreen>
             child: Text(
               _isEditMode ? 'Edit Reminder' : 'Schedule Maintenance',
               style: TextStyle(
-                color: Colors.white,
+                color: AquaColors.textPrimary,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 letterSpacing: -0.3,
@@ -518,7 +526,7 @@ class _ReminderFormScreenState extends State<ReminderFormScreen>
     return TextField(
       controller: controller,
       maxLines: maxLines,
-      style: TextStyle(color: Colors.white, fontSize: 14),
+      style: TextStyle(color: AquaColors.textPrimary, fontSize: 14),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(color: textBlue.withValues(alpha: 0.45), fontSize: 13),
@@ -588,7 +596,7 @@ class _ReminderFormScreenState extends State<ReminderFormScreen>
               value: a,
               child: Text(
                 a.name,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: TextStyle(color: AquaColors.textPrimary, fontSize: 14),
               ),
             );
           }).toList(),

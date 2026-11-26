@@ -180,18 +180,12 @@ class _SignupPageState extends State<SignupPage>
                           // LOGO
                           // =========================
                           Container(
-                            width: 50,
-                            height: 50,
+                            width: 56,
+                            height: 56,
                             decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  primaryBlue.withValues(alpha: 0.3),
-                                  AquaColors.cardElevated,
-                                ],
-                              ),
+                              color: Colors.white,
                               shape: BoxShape.circle,
+                              border: Border.all(color: AquaColors.border),
                               boxShadow: [
                                 BoxShadow(
                                   color: primaryBlue.withValues(alpha: 0.2),
@@ -200,10 +194,16 @@ class _SignupPageState extends State<SignupPage>
                                 ),
                               ],
                             ),
-                            child: Icon(
-                              Icons.water,
-                              color: Colors.white,
-                              size: 26,
+                            clipBehavior: Clip.antiAlias,
+                            padding: const EdgeInsets.all(6),
+                            child: Image.asset(
+                              'assets/images/logo.png',
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) => Icon(
+                                Icons.water,
+                                color: primaryBlue,
+                                size: 26,
+                              ),
                             ),
                           ),
 

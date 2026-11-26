@@ -101,7 +101,7 @@ class CommunityService {
       'aquariumId': aquarium.id,
       'aquariumSnapshot': snapshot,
       'visibleFields': safeVisible,
-      'imageUrl': null, // v1: no photo upload
+      'imageUrl': aquarium.imageUrl, // carry the aquarium's Firebase Storage URL
       'createdAt': Timestamp.fromDate(now),
       'updatedAt': Timestamp.fromDate(now),
     });
@@ -145,8 +145,18 @@ class CommunityService {
       throw Exception('You can only delete your own posts.');
     }
 
-    await _deleteSubcollection(postId, 'likes');
-    await _deleteSubcollection(postId, 'comments');
+    try {
+      await _deleteSubcollection(postId, 'likes');
+    } catch (_) {
+      // Gracefully continue even if a subcollection document deletion fails
+    }
+
+    try {
+      await _deleteSubcollection(postId, 'comments');
+    } catch (_) {
+      // Gracefully continue even if a subcollection document deletion fails
+    }
+
     await _posts.doc(postId).delete();
   }
 

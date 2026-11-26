@@ -106,7 +106,7 @@ class CommunityPost {
         'aquariumId': aquariumId,
         'aquariumSnapshot': aquariumSnapshot.toMap(),
         'visibleFields': visibleFields,
-        'imageUrl': null, // v1: no photo upload
+        'imageUrl': imageUrl,
         'createdAt': Timestamp.fromDate(createdAt),
         'updatedAt': Timestamp.fromDate(updatedAt),
       };

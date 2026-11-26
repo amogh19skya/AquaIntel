@@ -9,7 +9,7 @@ import '../screens/community/community_feed_screen.dart';
 
 class AppRoutes {
   // Route constants
-  static const String splash = '/';
+  static const String splash = '/splash'; // kept for reference; not used as initialRoute
   static const String signIn = '/sign_in';
   static const String signUp = '/signup';
   static const String home = '/home';

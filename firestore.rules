@@ -128,8 +128,10 @@ service cloud.firestore {
           && request.resource.data.uid == uid
           && request.resource.data.createdAt is timestamp;
 
-        // Only the same user may delete their like.
-        allow delete: if isOwner(uid);
+        // The liker may unlike, OR the post author may delete likes when
+        // cleaning up their own post (cascade delete on post deletion).
+        allow delete: if isOwner(uid)
+          || (isSignedIn() && get(/databases/$(database)/documents/communityPosts/$(postId)).data.authorUid == request.auth.uid);
 
         // Likes are immutable — no updates allowed.
         allow update: if false;
@@ -149,9 +151,11 @@ service cloud.firestore {
           && request.resource.data.text.size() <= 1000
           && request.resource.data.createdAt is timestamp;
 
-        // Only the comment author may delete their own comment.
+        // Only the comment author may delete their own comment,
+        // OR the post author may delete comments when cleaning up their post.
         allow delete: if isSignedIn()
-          && resource.data.authorUid == request.auth.uid;
+          && (resource.data.authorUid == request.auth.uid
+            || get(/databases/$(database)/documents/communityPosts/$(postId)).data.authorUid == request.auth.uid);
 
         // Comments are immutable — no updates allowed.
         allow update: if false;

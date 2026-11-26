@@ -288,7 +288,7 @@ class _ReminderScreenState extends State<ReminderScreen>
                           Text(
                             'Maintenance',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AquaColors.textPrimary,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
                               letterSpacing: -0.5,
@@ -297,7 +297,7 @@ class _ReminderScreenState extends State<ReminderScreen>
                           Text(
                             'Dashboard',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AquaColors.textPrimary,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
                               letterSpacing: -0.5,
@@ -439,24 +439,22 @@ class _ReminderScreenState extends State<ReminderScreen>
             ),
           ),
           const SizedBox(width: 12),
-          Container(
+          Image.asset(
+            'assets/images/logo.png',
             width: 36,
             height: 36,
-            decoration: BoxDecoration(
-              color: primaryBlue.withValues(alpha: 0.2),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => Icon(
               Icons.water_drop,
               color: primaryBlue,
               size: 20,
             ),
           ),
           const SizedBox(width: 10),
-          const Text(
+          Text(
             'AquaIntel',
             style: TextStyle(
-              color: Colors.white,
+              color: AquaColors.textPrimary,
               fontSize: 20,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
@@ -760,7 +758,7 @@ class _ReminderScreenState extends State<ReminderScreen>
               height: 44,
               decoration: BoxDecoration(
                 color: completed
-                    ? Colors.white.withValues(alpha: 0.05)
+                    ? AquaColors.cardElevated
                     : (isOverdue
                         ? AquaColors.error.withValues(alpha: 0.15)
                         : color.withValues(alpha: 0.18)),
@@ -1055,7 +1053,7 @@ class _ReminderScreenState extends State<ReminderScreen>
             Text(
               'No Reminders Yet',
               style: TextStyle(
-                color: Colors.white,
+                color: AquaColors.textPrimary,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
@@ -1145,7 +1143,7 @@ class _ReminderScreenState extends State<ReminderScreen>
             const SizedBox(height: 16),
             Text(
               'Failed to load reminders: $error',
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: AquaColors.textPrimary),
               textAlign: TextAlign.center,
             ),
           ],

@@ -407,11 +407,11 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
           ),
           const SizedBox(width: 14),
           // Title
-          const Expanded(
+          Expanded(
             child: Text(
               'Compatibility Checker',
               style: TextStyle(
-                color: Colors.white,
+                color: AquaColors.textPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.3,
@@ -459,7 +459,7 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
             Text(
               'How it works',
               style: TextStyle(
-                color: Colors.white,
+                color: AquaColors.textPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -621,7 +621,7 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
                   Text(
                     isSelected ? fish.name : 'Select a fish',
                     style: TextStyle(
-                      color: isSelected ? Colors.white : textBlue,
+                      color: isSelected ? AquaColors.textPrimary : textBlue,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -728,18 +728,22 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
                       Color(0xFF1B8FC4),
                     ],
                   )
-                : null,
-            color: canCheck ? null : inputColor,
+                : const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFF4FC3F7), // Light blue
+                      Color(0xFF29B6F6), // Vibrant light blue
+                    ],
+                  ),
             borderRadius: BorderRadius.circular(16),
-            boxShadow: canCheck
-                ? [
-                    BoxShadow(
-                      color: primaryBlue.withValues(alpha: 0.35),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ]
-                : null,
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF29B6F6).withValues(alpha: canCheck ? 0.35 : 0.25),
+                blurRadius: 14,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: _isCheckingCompatibility
               ? const Center(
@@ -757,18 +761,14 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
                   children: [
                     Icon(
                       Icons.fact_check_outlined,
-                      color: canCheck
-                          ? Colors.white
-                          : textBlue.withValues(alpha: 0.4),
+                      color: Colors.white,
                       size: 20,
                     ),
                     const SizedBox(width: 10),
                     Text(
                       'Check Compatibility',
                       style: TextStyle(
-                        color: canCheck
-                            ? Colors.white
-                            : textBlue.withValues(alpha: 0.4),
+                        color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.3,
@@ -982,7 +982,7 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
               Text(
                 'Compatibility Overview',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AquaColors.textPrimary,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -1064,7 +1064,7 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
                     child: Text(
                       label,
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AquaColors.textPrimary,
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -1182,7 +1182,7 @@ class _CompatibilityCheckerScreenState extends State<CompatibilityCheckerScreen>
                   Text(
                     'Recommendation',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AquaColors.textPrimary,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -1507,11 +1507,11 @@ class _FishSelectionSheetState extends State<_FishSelectionSheet> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Select a Fish',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AquaColors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -1573,7 +1573,7 @@ class _FishSelectionSheetState extends State<_FishSelectionSheet> {
                         });
                       },
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AquaColors.textPrimary,
                         fontSize: 14,
                       ),
                       decoration: InputDecoration(
@@ -1707,7 +1707,7 @@ class _FishSelectionSheetState extends State<_FishSelectionSheet> {
                                         Text(
                                           fish.name,
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: AquaColors.textPrimary,
                                             fontSize: 15,
                                             fontWeight: FontWeight.w600,
                                           ),

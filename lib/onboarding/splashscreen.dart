@@ -61,16 +61,16 @@ final Color subtitleColor = AquaColors.textSecondary;
                   width: 90,
                   height: 90,
                   child: CustomPaint(
-                    painter: LogoPainter(),
+                    painter: LogoPainter(color: AquaColors.textPrimary),
                   ),
                 ),
                 const SizedBox(height: 32),
 
                 // App Name[cite: 1]
-                const Text(
+                Text(
                   'AquaIntel',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AquaColors.textPrimary,
                     fontSize: 34,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.5,
@@ -124,15 +124,19 @@ class TopCurvePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant TopCurvePainter oldDelegate) => oldDelegate.color != color;
 }
 
 // Custom Painter for AquaIntel Logo[cite: 1]
 class LogoPainter extends CustomPainter {
+  final Color? color;
+
+  LogoPainter({this.color});
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white
+      ..color = color ?? AquaColors.textPrimary
       ..style = PaintingStyle.fill;
 
     final w = size.width;
@@ -176,5 +180,5 @@ class LogoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant LogoPainter oldDelegate) => oldDelegate.color != color;
 }

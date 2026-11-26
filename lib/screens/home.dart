@@ -83,20 +83,15 @@ class _HomeScreenState extends State<HomeScreen>
                 child: Row(
                   children: [
                     // Logo
-                    Container(
+                    Image.asset(
+                      'assets/images/logo.png',
                       width: 36,
                       height: 36,
-                      decoration: BoxDecoration(
-                        color: AquaColors.accent.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AquaColors.accent.withValues(alpha: 0.25),
-                        ),
-                      ),
-                      child: Icon(
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => Icon(
                         Icons.water_drop,
                         color: AquaColors.accent,
-                        size: 18,
+                        size: 28,
                       ),
                     ),
                     const SizedBox(width: 10),

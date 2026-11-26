@@ -3,6 +3,7 @@ import '../../models/aquarium_model.dart';
 import '../../services/aquarium_service.dart';
 import '../../services/community_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/aquarium/aquarium_image_view.dart';
 
 /// Two-step screen for creating a community post.
 ///
@@ -244,6 +245,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
 
   Widget _buildAquariumOption(AquariumModel a) {
     final isSelected = _selected?.id == a.id;
+    final hasImg = a.imageUrl != null && a.imageUrl!.trim().isNotEmpty;
     return GestureDetector(
       onTap: () => setState(() => _selected = a),
       child: AnimatedContainer(
@@ -262,14 +264,26 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
         ),
         child: Row(
           children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: AquaColors.accent.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(Icons.water, color: AquaColors.accent, size: 18),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: hasImg
+                  ? SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: AquariumImageView(
+                        imageUrl: a.imageUrl!,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AquaColors.accent.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(Icons.water, color: AquaColors.accent, size: 20),
+                    ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -379,15 +393,25 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   Widget _buildPreview() {
     if (_selected == null) return const SizedBox.shrink();
     final a = _selected!;
+    final imageUrl = a.imageUrl?.trim() ?? '';
     return Container(
       decoration: BoxDecoration(
         color: AquaColors.card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AquaColors.border),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Aquarium Image preview
+          if (imageUrl.isNotEmpty)
+            AquariumImageView(
+              imageUrl: imageUrl,
+              width: double.infinity,
+              height: 160,
+              fit: BoxFit.cover,
+            ),
           // Caption preview — scoped to ValueListenableBuilder so only this
           // Text widget rebuilds on each keystroke, not the whole screen.
           // The ConstrainedBox gives the area a stable minimum height so the

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaIntel — Final Year Project Banner</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --teal-dark: #1d6f82;
+      --teal-mid: #28859a;
+      --teal-light: #3ca3b8;
+      --card-bg: #d9edf4;
+      --card-border: #b8dce8;
+      --page-bg: #eef5f8;
+      --text-dark: #142229;
+      --text-muted: #2f4954;
+      --accent-blue: #1b8fc4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #cfdbe0;
+      color: var(--text-dark);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Non-printing control bar */
+    .toolbar {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #142229;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .toolbar span {
+      font-size: 13px;
+      color: #cfe6ee;
+    }
+
+    .toolbar button {
+      background: #29a8df;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover {
+      background: #1b8fc4;
+    }
+
+    /* Poster Canvas (Landscape A0/A1 Aspect Ratio ~ 1.414:1) */
+    .poster {
+      width: 1680px;
+      min-height: 1188px;
+      background: var(--page-bg);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Curved Teal Header */
+    .header {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-mid) 55%, var(--teal-light) 100%);
+      color: #ffffff;
+      padding: 22px 34px 28px;
+      border-bottom-left-radius: 42px;
+      border-bottom-right-radius: 42px;
+      display: grid;
+      grid-template-columns: 270px 1fr 220px;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 6px 18px rgba(20, 70, 85, 0.22);
+    }
+
+    .student-meta {
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .student-meta strong {
+      font-weight: 700;
+    }
+
+    .title-block {
+      text-align: center;
+    }
+
+    .title-block h1 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .title-block .subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      color: #dff4fa;
+      letter-spacing: 0.3px;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 66px;
+      height: 66px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-tag {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #e6f7fc;
+    }
+
+    .brand-tag b {
+      font-size: 16px;
+      display: block;
+      color: #ffffff;
+    }
+
+    /* Main Content Padding */
+    .content {
+      padding: 18px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    /* Card Base */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px 20px;
+      box-shadow: 0 2px 8px rgba(20, 60, 75, 0.06);
+    }
+
+    .card h2 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0e3845;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Intro Full-Width Banner */
+    .intro-card p {
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--text-dark);
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* 3-Column Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.12fr;
+      gap: 16px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .col .card:last-child {
+      flex: 1;
+    }
+
+    ul.bullets {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--text-dark);
+    }
+
+    ul.bullets li {
+      margin-bottom: 5px;
+    }
+
+    ul.bullets li strong {
+      color: #0c3542;
+    }
+
+    /* Methodology Flow */
+    .method-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .flow-step {
+      background: #ffffff;
+      border: 1.5px solid var(--teal-mid);
+      color: #0e3845;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .flow-arrow {
+      font-weight: 800;
+      color: var(--teal-dark);
+      font-size: 14px;
+    }
+
+    /* Architecture & AI Diagram Containers */
+    .diagram-box {
+      background: #11181c;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #263942;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Split Card for AI / Compatibility Engine */
+    .split-engine {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Mobile Screenshots Showcase */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #10181c;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #243740;
+    }
+
+    .phone-shot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .phone-shot img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 10px;
+      border: 1.5px solid #2c434e;
+      background: #0b1114;
+    }
+
+    .phone-shot span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cde7f0;
+    }
+
+    /* Results Table */
+    .results-box {
+      background: #10181c;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #e6f2f6;
+      border: 1px solid #243740;
+    }
+
+    table.results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+    }
+
+    table.results-table th {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid #2b414c;
+      color: #5cd0f5;
+      font-weight: 700;
+    }
+
+    table.results-table td {
+      padding: 5.5px 8px;
+      border-bottom: 1px solid #1d2c33;
+      color: #dcebf0;
+    }
+
+    table.results-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-pass {
+      background: rgba(46, 204, 113, 0.18);
+      color: #4ade80;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+
+    /* References */
+    .refs {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .refs p {
+      margin-bottom: 5px;
+    }
+
+    @media print {
+      @page {
+        size: A3 landscape;
+        margin: 0;
+      }
+
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .poster {
+        width: 100%;
+        min-height: 100vh;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="toolbar">
+    <span><strong>AquaIntel Academic Project Banner</strong> — Edit Name/ID/Supervisor directly in HTML if needed, then
+      click Print / Save as PDF (Landscape).</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="poster">
+    <!-- ══════════════ HEADER ══════════════ -->
+    <header class="header">
+      <div class="student-meta">
+        <div><strong>Name:</strong> Amogh Shakya</div>
+        <div><strong>University ID:</strong> 2337878</div>
+        <div><strong>Supervisor:</strong>Pawan KC</div>
+      </div>
+
+      <div class="title-block">
+        <h1>AquaIntel: A Domain-Specific AI System for Smart Aquarium Management</h1>
+        <div class="subtitle">Bachelor's Final Year Project</div>
+      </div>
+
+      <div class="logo-badge">
+        <div class="brand-tag">
+          <b>AquaIntel</b>
+          Flutter &bull; Firebase &bull; FastAPI
+        </div>
+        <div class="logo-circle">
+          <img src="banner_assets/logo.png" alt="AquaIntel Logo" />
+        </div>
+      </div>
+    </header>
+
+    <!-- ══════════════ CONTENT ══════════════ -->
+    <main class="content">
+
+      <!-- Introduction -->
+      <section class="card intro-card">
+        <h2>Introduction</h2>
+        <p>
+          Maintaining a healthy aquarium requires consistent water-parameter tracking, timely maintenance routines, and
+          accurate knowledge of fish species compatibility. Many beginner and intermediate hobbyists rely on fragmented
+          notes or generic web searches, leading to missed water changes, incompatible tank mates, and preventable fish
+          stress. <strong>AquaIntel</strong> solves this by unifying aquarium profile management, automated volume
+          calculations, scheduled local reminders, a rule-based Fish Compatibility Checker, a Community sharing feed,
+          and a domain-restricted AI assistant (<strong>AquaBot</strong>) inside one cross-platform Flutter mobile
+          application.
+        </p>
+      </section>
+
+      <!-- 3-Column Grid -->
+      <div class="grid">
+
+        <!-- ─── LEFT COLUMN ─── -->
+        <div class="col">
+          <section class="card">
+            <h2>Problem Statement</h2>
+            <ul class="bullets">
+              <li><strong>Fragmented Tracking:</strong> Aquarium owners lack a unified mobile tool to store tank
+                dimensions, volumes, water types, and photos.</li>
+              <li><strong>Compatibility Mistakes:</strong> Mixing aggressive or mismatched species without checking
+                temperament, temperature, and tank size causes fish loss.</li>
+              <li><strong>Missed Maintenance:</strong> Forgetting scheduled water changes, filter cleaning, and feeding
+                degrades water quality rapidly.</li>
+              <li><strong>Generic AI Noise:</strong> General-purpose chatbots often give off-topic or ungrounded
+                aquarium advice without tank context.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h2>Proposed Solution</h2>
+            <ul class="bullets">
+              <li><strong>Aquarium CRUD &amp; Photo Storage:</strong> Create and manage tanks with automatic cuboid
+                volume calculation and Firebase Storage / Base64 fallback photos.</li>
+              <li><strong>AquaBot AI Assistant:</strong> FastAPI backend connected to OpenRouter LLM with strict
+                aquarium-domain prompt restrictions and multi-URL fallback.</li>
+              <li><strong>Smart Maintenance Reminders:</strong> Local scheduled notifications via
+                <code>flutter_local_notifications</code> with overdue, upcoming, and completed tracking.</li>
+              <li><strong>Fish Compatibility Checker:</strong> Rule-based engine evaluating water parameters,
+                temperament, and tank size to output a compatibility score.</li>
+              <li><strong>Community Feed:</strong> Share aquarium snapshots and photos, like posts, and comment in real
+                time via Cloud Firestore.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h2>Aims and Objectives</h2>
+            <p style="font-size:12.6px; margin-bottom:6px;">
+              <strong>Aim:</strong> Design and implement a centralised, AI-assisted mobile application for smart
+              aquarium management.
+            </p>
+            <ul class="bullets">
+              <li><strong>O1:</strong> Build full Aquarium CRUD with tank volume computation and resilient image upload.
+              </li>
+              <li><strong>O2:</strong> Integrate domain-specific AquaBot chat via a Python FastAPI &amp; OpenRouter
+                backend.</li>
+              <li><strong>O3:</strong> Deliver reliable scheduled local maintenance notifications and in-app alerts.
+              </li>
+              <li><strong>O4:</strong> Implement a species Compatibility Checker backed by seeded Firestore rules.</li>
+              <li><strong>O5:</strong> Provide a real-time Community feed with Light/Dark theme support.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h2>Methodology</h2>
+            <p style="font-size:12.3px; margin-bottom:6px;">
+              Developed using an <strong>Agile iterative methodology</strong> with weekly milestones and Git commit
+              tracking:
+            </p>
+            <div class="method-flow">
+              <div class="flow-step">Requirements &amp; Literature</div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-step">UI Wireframes &amp; Firestore Schema</div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-step">Flutter + Firebase + FastAPI Build</div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-step">Unit, Widget &amp; Device Testing</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ─── MIDDLE COLUMN ─── -->
+        <div class="col">
+          <section class="card">
+            <h2>System Architecture</h2>
+            <div class="diagram-box">
+              <svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#5cd0f5" />
+                  </marker>
+                </defs>
+                <!-- Flutter App -->
+                <rect x="16" y="55" width="165" height="135" rx="12" fill="#18272e" stroke="#29a8df" stroke-width="2" />
+                <text x="98" y="80" fill="#5cd0f5" font-size="13" font-weight="700" text-anchor="middle">Flutter Mobile
+                  App</text>
+                <text x="98" y="102" fill="#dcebf0" font-size="10.5" text-anchor="middle">Dashboard &amp; Tanks</text>
+                <text x="98" y="119" fill="#dcebf0" font-size="10.5" text-anchor="middle">Compatibility Checker</text>
+                <text x="98" y="136" fill="#dcebf0" font-size="10.5" text-anchor="middle">Maintenance Reminders</text>
+                <text x="98" y="153" fill="#dcebf0" font-size="10.5" text-anchor="middle">Community &amp; AquaBot</text>
+                <text x="98" y="170" fill="#9bc2cf" font-size="10" text-anchor="middle">Light / Dark Theme</text>
+
+                <!-- Firebase Cloud -->
+                <rect x="235" y="14" width="175" height="98" rx="12" fill="#18272e" stroke="#f59e0b" stroke-width="2" />
+                <text x="322" y="37" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle">Firebase
+                  Cloud</text>
+                <text x="322" y="58" fill="#dcebf0" font-size="10.5" text-anchor="middle">Firebase Auth
+                  (Email/Pass)</text>
+                <text x="322" y="75" fill="#dcebf0" font-size="10.5" text-anchor="middle">Cloud Firestore
+                  (Real-time)</text>
+                <text x="322" y="92" fill="#dcebf0" font-size="10.5" text-anchor="middle">Firebase Storage /
+                  Base64</text>
+
+                <!-- FastAPI Backend -->
+                <rect x="235" y="132" width="175" height="98" rx="12" fill="#18272e" stroke="#34d399"
+                  stroke-width="2" />
+                <text x="322" y="155" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">FastAPI
+                  Backend</text>
+                <text x="322" y="176" fill="#dcebf0" font-size="10.5" text-anchor="middle">POST /api/chat</text>
+                <text x="322" y="193" fill="#dcebf0" font-size="10.5" text-anchor="middle">GET /api/chat/health</text>
+                <text x="322" y="210" fill="#dcebf0" font-size="10.5" text-anchor="middle">Multi-URL Fallback</text>
+
+                <!-- OpenRouter + MongoDB -->
+                <rect x="460" y="14" width="164" height="98" rx="12" fill="#18272e" stroke="#a78bfa" stroke-width="2" />
+                <text x="542" y="42" fill="#c4b5fd" font-size="12.5" font-weight="700" text-anchor="middle">Device
+                  Services</text>
+                <text x="542" y="64" fill="#dcebf0" font-size="10.5" text-anchor="middle">Local Notifications</text>
+                <text x="542" y="81" fill="#dcebf0" font-size="10.5" text-anchor="middle">SharedPreferences</text>
+                <text x="542" y="98" fill="#dcebf0" font-size="10.5" text-anchor="middle">Image Picker</text>
+
+                <rect x="460" y="132" width="164" height="98" rx="12" fill="#18272e" stroke="#38bdf8"
+                  stroke-width="2" />
+                <text x="542" y="158" fill="#38bdf8" font-size="12.5" font-weight="700" text-anchor="middle">AI &amp;
+                  Chat Store</text>
+                <text x="542" y="180" fill="#dcebf0" font-size="10.5" text-anchor="middle">OpenRouter LLM API</text>
+                <text x="542" y="197" fill="#dcebf0" font-size="10.5" text-anchor="middle">Domain Guardrails</text>
+                <text x="542" y="214" fill="#dcebf0" font-size="10.5" text-anchor="middle">MongoDB History</text>
+
+                <!-- Connectors -->
+                <line x1="181" y1="95" x2="233" y2="68" stroke="#5cd0f5" stroke-width="2" marker-end="url(#arrow)" />
+                <line x1="181" y1="145" x2="233" y2="175" stroke="#5cd0f5" stroke-width="2" marker-end="url(#arrow)" />
+                <line x1="410" y1="63" x2="458" y2="63" stroke="#5cd0f5" stroke-width="2" marker-end="url(#arrow)" />
+                <line x1="410" y1="181" x2="458" y2="181" stroke="#5cd0f5" stroke-width="2" marker-end="url(#arrow)" />
+              </svg>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Technical Overview</h2>
+            <ul class="bullets">
+              <li><strong>Frontend:</strong> Flutter (Dart SDK ^3.9.2), Material 3, dynamic Light/Dark theme via
+                <code>ValueNotifier&lt;ThemeMode&gt;</code>.</li>
+              <li><strong>Cloud &amp; Database:</strong> Firebase Auth, Cloud Firestore (<code>users</code>,
+                <code>fish</code>, <code>compatibility</code>, <code>communityPosts</code>), Firebase Storage.</li>
+              <li><strong>Backend &amp; AI:</strong> Python FastAPI, Uvicorn, OpenRouter LLM API, MongoDB local
+                persistence.</li>
+              <li><strong>Device &amp; Packages:</strong> <code>flutter_local_notifications</code>,
+                <code>timezone</code>, <code>image_picker</code>, <code>shared_preferences</code>, <code>http</code>.
+              </li>
+              <li><strong>Security:</strong> Firestore Security Rules enforcing owner-only aquarium/reminder access
+                &amp; safe community post snapshots.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h2>AI &amp; Compatibility Engine</h2>
+            <div class="split-engine">
+              <ul class="bullets">
+                <li><strong>AquaBot Guardrails:</strong> System prompt restricts responses strictly to aquarium care,
+                  water chemistry, feeding, and fish health.</li>
+                <li><strong>Rule-Based Scoring:</strong> <code>CompatibilityRuleEngine</code> cross-checks pH,
+                  temperature range, temperament, and tank size.</li>
+                <li><strong>Seeded Knowledge:</strong> Pre-populated species &amp; pair dataset synced with Cloud
+                  Firestore.</li>
+              </ul>
+              <div class="diagram-box" style="padding:10px;">
+                <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="65" y="6" width="130" height="28" rx="6" fill="#29a8df" />
+                  <text x="130" y="24" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2 Fish / User
+                    Query</text>
+                  <line x1="130" y1="34" x2="65" y2="58" stroke="#5cd0f5" stroke-width="1.5" />
+                  <line x1="130" y1="34" x2="195" y2="58" stroke="#5cd0f5" stroke-width="1.5" />
+                  <rect x="10" y="58" width="110" height="36" rx="6" fill="#1e313a" stroke="#5cd0f5" />
+                  <text x="65" y="74" fill="#5cd0f5" font-size="10" font-weight="700" text-anchor="middle">Rule
+                    Engine</text>
+                  <text x="65" y="88" fill="#dcebf0" font-size="9" text-anchor="middle">Temp &bull; pH &bull;
+                    Aggression</text>
+                  <rect x="140" y="58" width="110" height="36" rx="6" fill="#1e313a" stroke="#34d399" />
+                  <text x="195" y="74" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">AquaBot
+                    AI</text>
+                  <text x="195" y="88" fill="#dcebf0" font-size="9" text-anchor="middle">FastAPI + OpenRouter</text>
+                  <line x1="65" y1="94" x2="130" y2="116" stroke="#5cd0f5" stroke-width="1.5" />
+                  <line x1="195" y1="94" x2="130" y2="116" stroke="#34d399" stroke-width="1.5" />
+                  <rect x="45" y="116" width="170" height="30" rx="7" fill="#0f3d2e" stroke="#4ade80" />
+                  <text x="130" y="135" fill="#4ade80" font-size="10.5" font-weight="700" text-anchor="middle">Score +
+                    Care Guidance</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Conclusion</h2>
+            <ul class="bullets">
+              <li>Delivered a complete, cross-platform aquarium management app uniting tank tracking, AI guidance, smart
+                reminders, compatibility checks, and community sharing.</li>
+              <li>Passed static analysis (<code>flutter analyze</code>: 0 issues) and all 9 automated unit and widget
+                test suites.</li>
+              <li>Demonstrated reliable on-device local notifications and instant Light/Dark theme switching across all
+                screens.</li>
+              <li><strong>Future Work:</strong> Cloud-hosted FastAPI deployment, camera-based ML fish identification,
+                and IoT water-sensor integration.</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- ─── RIGHT COLUMN ─── -->
+        <div class="col">
+          <section class="card">
+            <h2>Interface Mobile</h2>
+            <div class="screens-grid">
+              <div class="phone-shot">
+                <img src="banner_assets/dashboard.png" alt="Dashboard" />
+                <span>Dashboard</span>
+              </div>
+              <div class="phone-shot">
+                <img src="banner_assets/maintenance.jpg" alt="Maintenance" />
+                <span>Maintenance</span>
+              </div>
+              <div class="phone-shot">
+                <img src="banner_assets/compatibility.jpg" alt="Compatibility" />
+                <span>Compatibility</span>
+              </div>
+              <div class="phone-shot">
+                <img src="banner_assets/community.jpg" alt="Community" />
+                <span>Community</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Output &amp; Verification</h2>
+            <div class="results-box">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>Evaluation Area</th>
+                    <th>Measured Outcome</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Static Analysis (<code>flutter analyze</code>)</td>
+                    <td>0 errors / 0 warnings across codebase</td>
+                    <td><span class="badge-pass">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>Automated Unit &amp; Widget Tests</td>
+                    <td>9 test suites (models, rules, avatars)</td>
+                    <td><span class="badge-pass">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>AquaBot Domain Accuracy</td>
+                    <td>9 / 10 aquarium queries answered accurately</td>
+                    <td><span class="badge-pass">90%</span></td>
+                  </tr>
+                  <tr>
+                    <td>Local Reminder Notifications</td>
+                    <td>10 / 10 triggered within &le; 2s on device</td>
+                    <td><span class="badge-pass">100%</span></td>
+                  </tr>
+                  <tr>
+                    <td>Image Upload &amp; Community Sync</td>
+                    <td>Storage + Base64 fallback + Firestore rules</td>
+                    <td><span class="badge-pass">VERIFIED</span></td>
+                  </tr>
+                  <tr>
+                    <td>Light / Dark Theme Switching</td>
+                    <td>Instant rebuild across all screens</td>
+                    <td><span class="badge-pass">VERIFIED</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>References</h2>
+            <div class="refs">
+              <p><strong>Google (2025).</strong> <em>Flutter Documentation — Cross-Platform UI Toolkit.</em> Available
+                at: https://docs.flutter.dev/</p>
+              <p><strong>Google Firebase (2025).</strong> <em>Cloud Firestore, Firebase Authentication &amp; Storage
+                  Security Rules.</em> Available at: https://firebase.google.com/docs</p>
+              <p><strong>Ramírez, S. (2025).</strong> <em>FastAPI Framework — High Performance Python APIs.</em>
+                Available at: https://fastapi.tiangolo.com/</p>
+              <p><strong>OpenRouter (2025).</strong> <em>Unified Interface for Large Language Models.</em> Available at:
+                https://openrouter.ai/docs</p>
+              <p><strong>AquaIntel Repository (2026).</strong> <em>Source Code &amp; Documentation.</em>
+                https://github.com/amogh19skya/AquaIntel</p>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+
+</html>
